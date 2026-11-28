@@ -67,6 +67,19 @@ module.exports = {
       // timeoutBlocks: 200,
       skipDryRun: true,
     },
+    pulsechain: {
+      provider: () =>
+        new HDWalletProvider({
+          privateKeys: [process.env.PRIVATE_KEY],
+          providerOrUrl: process.env.RPC_URL || 'https://rpc.pulsechain.com',
+          chainId: 369, // EIP-155 replay protection, required by PulseChain RPC
+        }),
+      network_id: 369,
+      gas: 6000000,
+      gasPrice: process.env.GAS_PRICE, // in wei, check current base fee on scan.pulsechain.com
+      timeoutBlocks: 200,
+      skipDryRun: true,
+    },
   },
 
   mocha: {
